@@ -1,12 +1,12 @@
-# Agentic AI: Build Your First Agentic AI System
+# Agentic AI: Customer Support Agents
 
-## Course Notebooks
+## Notebooks
 
 ### V1 Action Autonomy (Router Agent)
-**[action_autonomy.ipynb](action_autonomy.ipynb)** - Chapter 3.
+**[action_autonomy.ipynb](action_autonomy.ipynb)** - routes customer messages to departments.
 
 ### V2 Planning Autonomy (Planning Agent)
-**[planning_autonomy.ipynb](planning_autonomy.ipynb)** - Chapter 4. The notebook marks chapter breaks with 🎬 End of Chapter.
+**[planning_autonomy.ipynb](planning_autonomy.ipynb)** - retrieves SOPs and generates multi-step action plans, reusing V1's router.
 
 ## Running the Notebooks Locally
 
@@ -63,24 +63,24 @@ A multi-step planning agent that:
 - LLM-as-Judge for plan evaluation
 - Incremental building (V2 = V1 + new capabilities)
 
-## Course Structure
+## Approach
 
-The course follows a systematic pattern for both autonomy levels:
+Both notebooks follow the same pattern:
 
 1. **Build**: Implement the baseline system
 2. **Test**: Run evaluation to establish baseline metrics
 3. **Calibrate (CC)**: Observe failures, analyze patterns, design metrics
 4. **Deploy (CD)**: Make targeted improvements, re-evaluate, validate gains
 
-This CC/CD pattern works for production systems and teaches you how to systematically improve any agentic AI system.
+This CC/CD pattern works for production systems and applies to improving any agentic AI system.
 
 ## Repository Structure
 
 ```
 ├── requirements.txt               # Python dependencies
 ├── .env.example                   # Copy to .env and add your API key
-├── action_autonomy.ipynb          # Chapter 3: V1 Action Autonomy
-├── planning_autonomy.ipynb        # Chapter 4: V2 Planning Autonomy
+├── action_autonomy.ipynb          # V1 Action Autonomy
+├── planning_autonomy.ipynb        # V2 Planning Autonomy
 ├── router.py                      # V1's improved router, reused by the V2 planning agent
 ├── data/
 │   ├── v1_test_cases.csv          # Test cases for V1 evaluation
