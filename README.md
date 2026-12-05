@@ -81,6 +81,7 @@ This CC/CD pattern works for production systems and teaches you how to systemati
 ├── .env.example                   # Copy to .env and add your API key
 ├── action_autonomy.ipynb          # Chapter 3: V1 Action Autonomy
 ├── planning_autonomy.ipynb        # Chapter 4: V2 Planning Autonomy
+├── router.py                      # V1's improved router, reused by the V2 planning agent
 ├── data/
 │   ├── v1_test_cases.csv          # Test cases for V1 evaluation
 │   ├── v2_test_cases.csv          # Test cases for V2 evaluation
@@ -115,12 +116,3 @@ This CC/CD pattern works for production systems and teaches you how to systemati
 - [Arize Phoenix Documentation](https://docs.arize.com/phoenix)
 - [OpenAI API Documentation](https://platform.openai.com/docs)
 - [BM25 Algorithm Explanation](https://en.wikipedia.org/wiki/Okapi_BM25)
-
-## Instructor
-
-**Aishwarya Naresh Reganti**
-
-[0]: # (Replace these placeholder URLs with actual course URLs)
-
-[lil-course-url]: https://www.linkedin.com/learning/agentic-ai-build-your-first-agentic-ai-system
-[lil-thumbnail-url]: https://media.licdn.com/dms/image/v2/D4D0DAQETSarROpRJLw/learning-public-crop_675_1200/B4DZvz7obMIQAY-/0/1769324055075?e=2147483647&v=beta&t=0Ba3fWz4aMqr4b-9nk2om4vpy2aS6a8hBMf3BSKBJzk
