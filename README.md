@@ -2,44 +2,38 @@
 
 ## Course Notebooks
 
-This course uses two main Jupyter notebooks that you'll run on Google Colab:
-
 ### V1 Action Autonomy (Router Agent)
-**[Open action_autonomy.ipynb in Colab](https://colab.research.google.com/github/<colabname>/blob/main/action_autonomy.ipynb)** - Use this notebook throughout Chapter 3. The notebook includes clear chapter break markers (🎬 End of Chapter) that show you where to stop for each video.
+**[action_autonomy.ipynb](action_autonomy.ipynb)** - Chapter 3.
 
 ### V2 Planning Autonomy (Planning Agent)
-**[Open planning_autonomy.ipynb in Colab](https://colab.research.google.com/github/<colabname>/blob/main/planning_autonomy.ipynb)** - Use this notebook throughout Chapter 4. The notebook includes clear chapter break markers (🎬 End of Chapter) that show you where to stop for each video.
+**[planning_autonomy.ipynb](planning_autonomy.ipynb)** - Chapter 4. The notebook marks chapter breaks with 🎬 End of Chapter.
 
-## Running the Notebooks
+## Running the Notebooks Locally
 
-All notebooks in this course are designed to run on **Google Colab** with no local setup required.
+1. **Create a virtual environment and install dependencies** (Python 3.10+):
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-### Quick Start with Google Colab
+2. **Add your OpenAI API key**:
+   ```bash
+   cp .env.example .env
+   # then edit .env and set OPENAI_API_KEY=sk-...
+   ```
+   `.env` is git-ignored. Never commit it.
 
-1. **Download the course files**: Download this repository as a ZIP file from LinkedIn Learning
+3. **Open a notebook** in VS Code or Jupyter (`jupyter lab`) from inside this folder, and select the `.venv` kernel.
 
-2. **Open the notebook in Colab**: Click on the notebook link above (e.g., "Open action_autonomy.ipynb in Colab") to launch it directly in Google Colab
+4. **Run the first cell**. It finds the project root (the folder containing `data/` and `assets/`), loads `.env`, and defines `DATA_DIR` / `DIAGRAMS_DIR`, which later cells use for every path.
 
-3. **Upload the course ZIP file**:
-   - In Colab, click the folder icon (📁) in the left sidebar to open the Files panel
-   - Drag and drop the downloaded ZIP file (`agentic-ai-build-your-first-agentic-ai-system-4645038.zip`) into the Files panel
-   - Wait for the upload to complete
-
-4. **Set up your OpenAI API key**:
-   - In Colab, click the key icon (🔑) in the left sidebar
-   - Add a new secret named `OPENAI_API_KEY`
-   - Paste your OpenAI API key as the value
-   - Toggle the "Notebook access" switch to enable access
-
-5. **Run the setup cell**: Execute the first cell in the notebook - it will automatically unzip the course files and set up the environment
-
-6. **Continue with the notebook**: Execute remaining cells in order, stopping at chapter break markers as indicated in the videos
+5. **Phoenix tracing** starts locally at http://127.0.0.1:6006 when you reach the Phoenix cell.
 
 ## Prerequisites
 
-- **OpenAI API Key**: You'll need an OpenAI API key to run the notebooks. [Get one here](https://platform.openai.com/api-keys)
-- **Basic Python Knowledge**: Familiarity with Python and Jupyter notebooks is helpful
-- **Google Account**: Required for using Google Colab
+- **OpenAI API Key**: [Get one here](https://platform.openai.com/api-keys). A full run of both notebooks makes roughly 200 API calls.
+- **Python 3.10+** and basic familiarity with Jupyter notebooks
 
 ## What You'll Build
 
@@ -83,6 +77,8 @@ This CC/CD pattern works for production systems and teaches you how to systemati
 ## Repository Structure
 
 ```
+├── requirements.txt               # Python dependencies
+├── .env.example                   # Copy to .env and add your API key
 ├── action_autonomy.ipynb          # Chapter 3: V1 Action Autonomy
 ├── planning_autonomy.ipynb        # Chapter 4: V2 Planning Autonomy
 ├── data/
@@ -102,21 +98,17 @@ This CC/CD pattern works for production systems and teaches you how to systemati
 
 ## Troubleshooting
 
-### "ModuleNotFoundError" in Colab
-- Run the first cell that installs packages: `!pip install -q openai pandas ...`
-- Restart the runtime if needed: Runtime > Restart runtime
+### "ModuleNotFoundError"
+- Make sure the notebook kernel is the `.venv` you installed `requirements.txt` into.
 
-### "Invalid API Key"
-- Verify your OpenAI API key is set correctly in Colab Secrets
-- Check that "Notebook access" is enabled for the secret
+### "OPENAI_API_KEY is not set"
+- Check that `.env` exists in the project root (not just `.env.example`) and contains `OPENAI_API_KEY=...`.
+
+### "Could not find the project root"
+- Open/start Jupyter from inside this folder so the setup cell can locate `data/` and `assets/`.
 
 ### Phoenix UI not loading
-- Use the Colab-compatible Phoenix setup (already configured in notebooks)
-- The Phoenix UI may take 30-60 seconds to start
-
-### Images not displaying
-- Images are loaded from the `assets/diagrams` folder in the repository
-- Ensure you're viewing the notebook from the correct branch
+- It may take 30-60 seconds to start. Make sure port 6006 is free. If it isn't, set `PHOENIX_PORT` before the Phoenix cell.
 
 ## Additional Resources
 
